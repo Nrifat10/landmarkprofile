@@ -41,7 +41,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center" aria-label="Landmark Inter Gulf LLC — home">
           <Logo
-            variant={scrolled ? "auto" : "onDark"}
+            onDark={!scrolled}
             className="h-9 transition-all duration-300 sm:h-10"
           />
         </a>

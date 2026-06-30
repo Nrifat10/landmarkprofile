@@ -166,3 +166,28 @@ Stage Summary:
 - New navy+gold logo deployed everywhere (navbar, hero, footer, favicons, webmanifest)
 - Frosted-glass "onDark" variant solves the navy-on-navy contrast problem elegantly without altering the authentic brand logo
 - Logo now clearly visible on ALL backgrounds (navy hero, white sections, navy footer) across desktop + mobile
+
+---
+Task ID: 7
+Agent: main
+Task: Remove the frosted-glass box/pill around the logo
+
+Work Log:
+- User requested removal of the logo box (frosted-glass pill from Task 6)
+- Rewrote Logo.tsx: removed the `variant` ("auto"/"onDark") pill wrapper; replaced with a simpler `onDark` boolean that applies a non-destructive CSS filter (brightness(1.9) + drop-shadow) — NO box/container of any kind
+- Updated Navbar: onDark={!scrolled} (brightened over navy hero at top, plain over white when scrolled)
+- Updated Hero: onDark (brightened over navy hero)
+- Updated Footer: onDark (brightened over navy footer)
+- Filter lifts the navy "LANDMARK" text to a lighter blue so it reads on navy, while keeping the gold "INTER GULF LLC" intact (not washed out)
+
+Verification (Agent Browser + VLM):
+- Hero: no box, LANDMARK readable, gold intact — 8/10
+- Navbar scrolled (white): no box, plain logo — 9/10
+- Footer: no box, readable — 8/10
+- Mobile: no box, LANDMARK readable — 9/10
+- Lint clean, no console errors
+
+Stage Summary:
+- Logo box/pill fully removed everywhere
+- Logo now renders plainly (no container) on all backgrounds, with a subtle brightness filter on dark sections so the navy wordmark stays readable
+- Works on desktop + mobile, hero + navbar + footer
