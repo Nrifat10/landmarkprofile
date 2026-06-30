@@ -371,3 +371,29 @@ Work Log:
 Stage Summary:
 - All favicons restored to the user's original uploaded versions
 - Browser tab will now show the authentic brand favicon (navy + gold LM monogram)
+
+---
+Task ID: 16
+Agent: main
+Task: Use all-gold logo everywhere, navy+gold logo only for scrolled navbar
+
+Work Log:
+- Analyzed 3 logo files: loho-01.png (ALL gold), landmark logo.png (navy+gold), landmark logo gab.png (navy+gold variant)
+- User wants: all-gold logo everywhere EXCEPT scrolled navbar which uses navy+gold
+- Set public/logo.png = loho-01.png (all-gold) — used by Hero, Footer, and top Navbar (over navy hero)
+- Kept public/logo-light.png = landmark logo gab.png (navy+gold) — used by scrolled Navbar (over white)
+- Logo component variant prop: "dark" (default = all-gold logo.png) vs "light" (navy+gold logo-light.png)
+- Navbar already had variant={scrolled ? "light" : "dark"} — no code changes needed
+- Hero + Footer use default (no variant = all-gold) — no code changes needed
+
+Verification (Agent Browser + VLM):
+- Navbar top (navy hero): all-gold logo, clearly visible — 8/10 ✓
+- Navbar scrolled (white): navy+gold logo, clearly visible — 8/10 ✓
+- Hero (centered, navy): all-gold logo — 9/10 ✓
+- Footer (navy): all-gold logo — 9/10 ✓
+- Lint clean, no console errors/warnings, both logo assets return 200
+
+Stage Summary:
+- All-gold logo now used everywhere (hero, footer, top navbar) — gold reads beautifully on navy
+- Navy+gold ("golden blue") logo used only for scrolled navbar — navy text reads well on white
+- Automatic switching based on scroll state, no filters/effects on any logo
