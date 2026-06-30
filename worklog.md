@@ -241,3 +241,21 @@ Work Log:
 Stage Summary:
 - "Email Us" navy CTA card fully removed from Contact section
 - Contact section now shows 4 contact rows + Google Map in a clean 2-column layout
+
+---
+Task ID: 10
+Agent: main
+Task: Remove all effects/filters from logo — show the real authentic logo
+
+Work Log:
+- User reported the logo had an unwanted effect (the brightness(1.9) filter from Task 7 that was meant to make navy text readable on navy bg, but washed out the real colors)
+- Rewrote Logo.tsx: removed the `onDark` prop and the brightness/drop-shadow filter entirely — now renders the plain Image with no manipulations
+- Removed onDark prop usages from Navbar (was onDark={!scrolled}), Hero (was onDark), Footer (was onDark)
+- Verified via computed styles: all 3 logo images now have filter: "none"
+- VLM confirmed: authentic logo with crisp navy LANDMARK + gold INTER GULF LLC, no wash-out effect
+- Lint clean, no errors
+
+Stage Summary:
+- Logo now renders as the real, authentic brand asset with ZERO filters or effects
+- The brightness filter that was altering the logo's appearance has been completely removed
+- Logo shows true navy + gold colors everywhere (navbar, hero, footer)

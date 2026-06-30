@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           {/* Brand */}
           <div>
-            <Logo onDark className="h-12" />
+            <Logo className="h-12" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               {COMPANY.tagline}. Delivering excellence across the Kingdom of Saudi Arabia.
             </p>

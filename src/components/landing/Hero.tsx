@@ -55,7 +55,7 @@ export function Hero() {
         >
           <div className="relative flex items-center justify-center">
             <div className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gold/15 blur-3xl" />
-            <Logo onDark className="h-12 sm:h-16" />
+            <Logo className="h-12 sm:h-16" />
           </div>
         </motion.div>
 
