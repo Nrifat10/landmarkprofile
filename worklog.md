@@ -426,3 +426,24 @@ Stage Summary:
 - Upload folder cleaned to only source assets (15MB, all gitignored)
 - All source files tracked, only .gitignore changed since last commit
 - Logo setup preserved: all-gold everywhere, navy+gold for scrolled navbar
+
+---
+Task ID: 18
+Agent: main
+Task: Confirm loho-01.png used everywhere except scrolled navbar
+
+Work Log:
+- Verified file-level: public/logo.png == upload/loho-01.png (MATCH), public/logo-light.png == upload/landmark logo gab.png (MATCH)
+- Verified DOM src via Agent Browser:
+  - Top navbar (navy hero): /logo.png ✓ (loho-01.png, all-gold)
+  - Hero (centered): /logo.png ✓ (loho-01.png, all-gold)
+  - Footer: /logo.png ✓ (loho-01.png, all-gold)
+  - Scrolled navbar (white): /logo-light.png ✓ (navy+gold)
+- VLM confirmed: top state shows all-gold logo, scrolled state shows navy+gold logo
+- No code changes needed — setup was already correct from Task 16
+- Cleaned up verification screenshots
+
+Stage Summary:
+- loho-01.png (all-gold) is used everywhere: top navbar, hero, footer
+- landmark logo gab.png (navy+gold) is used ONLY for the scrolled navbar
+- Setup verified at both file and DOM level, visually confirmed
