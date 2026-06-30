@@ -67,12 +67,21 @@ export const metadata: Metadata = {
     siteName: "Landmark Inter Gulf LLC",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Landmark Inter Gulf LLC — Construction, Industrial Services & Manpower Supply across Saudi Arabia",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Landmark Inter Gulf LLC",
     description:
       "Construction • Industrial Services • Manpower Supply — delivering excellence across Saudi Arabia.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
