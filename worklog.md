@@ -76,3 +76,23 @@ Stage Summary:
 - Official company logo (gold wordmark PNG) applied to navbar, hero, footer
 - Full favicon set (ico + 16/32/180/192/512 png) + webmanifest installed with navy theme color
 - Lint clean, no console errors, all assets 200, mobile + desktop verified via Agent Browser + VLM
+
+---
+Task ID: 3
+Agent: main
+Task: Check entire text visibility (navbar, email, etc.) and fix low-contrast issues
+
+Work Log:
+- Systematically screenshotted every section (navbar top + scrolled, hero, services, why-us, clients, stats, contact, footer) and analyzed text visibility with VLM
+- Found ONE real issue: the gold company logo had low contrast on the scrolled (white/glass) navbar background — flagged as "not clearly visible"
+- Contact section (email, address, website, hours), footer, services, clients, stats all verified readable — no issues
+- Fix: added conditional drop-shadow filter to navbar Logo — subtle dark shadow when scrolled (crisp definition on white/glass), lighter shadow at top (over navy hero). Drop-shadow traces the gold logo's alpha channel for premium definition without a heavy outline.
+- Re-verified: scrolled navbar logo improved from "not clearly visible" → "clearly visible and crisp" (7/10). Mobile navbar logo visible in both states. No console errors.
+
+Stage Summary:
+- All text across the entire page is now clearly visible and readable
+- Navbar logo: drop-shadow ensures gold wordmark stays crisp on both navy hero and white scrolled backgrounds (desktop + mobile)
+- Email (info@landmarkgulf.com), address (Al Safat, Al Jubail 35514), website, working hours, all contact card labels/values verified readable
+- Footer headings (QUICK LINKS, CONTACT), links, contact values, copyright all readable on navy
+- Section headings, card titles/descriptions, stat numbers, client names all readable
+- Lint clean, zero console errors

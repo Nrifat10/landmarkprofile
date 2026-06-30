@@ -40,7 +40,16 @@ export function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center" aria-label="Landmark Inter Gulf LLC — home">
-          <Logo />
+          <Logo
+            className={cn(
+              "h-9 transition-all duration-300 sm:h-10",
+              // Subtle dark drop-shadow gives the gold logo crisp definition on
+              // the light/glass navbar when scrolled; invisible over the navy hero.
+              scrolled
+                ? "[filter:drop-shadow(0_1px_2px_rgba(11,35,67,0.45))]"
+                : "[filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.25))]"
+            )}
+          />
         </a>
 
         {/* Desktop nav */}
