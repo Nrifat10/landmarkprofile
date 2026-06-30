@@ -1,0 +1,50 @@
+# Landmark Inter Gulf LLC — Landing Page Worklog
+
+Project: Premium landing page for Landmark Inter Gulf LLC (profile.landmarkgulf.com)
+Brand colors: Navy #0B2343, Gold #C89B3C, White
+PDF: /home/z/my-project/public/profiles/landmark-company-profile.pdf (copied from upload)
+
+Key company info extracted from PDF:
+- Name: Landmark Inter Gulf LLC
+- Website: www.landmarkgulf.com
+- Email: info@landmarkgulf.com
+- CEO Mobile/WhatsApp: +966 55 528 5235
+- CEO: Kazi Nazmul
+- Tagline (PDF): "Building Workforce. Delivering Strength."
+- Logo: White angular "M" + Gold "L" monogram, "LANDMARK" (white) / "INTER GULF LLC" (gold)
+- Stats: 5000+ manpower, 100+ equipment, 10+ years, 16+ projects, 35+ clients (2017-present)
+- Clients: SINOPEC, Hyundai E&C, Hyundai Livart, Gusan Arabia, SEPCO Arabia, Sinohydro, L&T Arabia, Midong E&C, Daisun
+
+---
+Task ID: 1
+Agent: main
+Task: Set up branding system (logo SVG, globals.css, layout metadata, fonts)
+
+Work Log:
+- Analyzed PDF first page via VLM to understand logo + branding
+- Extracted full text from all 12 PDF pages for content
+- Copied PDF to /public/profiles/landmark-company-profile.pdf
+- Building design system with Navy/Gold palette, Playfair Display + Geist fonts
+
+Stage Summary:
+- Created SVG logo component (gold L bracket + white/navy M monogram + LANDMARK/INTER GULF LLC wordmark)
+- globals.css: Navy #0B2343 / Gold #C89B3C palette, glassmorphism, navy-gradient, soft-gradient, marquee, shimmer, custom scrollbars
+- layout.tsx: Playfair Display + Geist fonts, full SEO metadata (title, description, OG, Twitter, robots, canonical), viewport theme-color navy
+- Built 12 components: Logo, Navbar (sticky glass), Hero (navy gradient, 3 CTAs, trust strip), PdfViewer (lazy-loaded iframe, toolbar, loading state), Services (6 glass cards), WhyChooseUs (navy, 5 items + CTA), ClientLogos (auto-scroll marquee, pause on hover), Stats (animated counters), Contact (cards + WhatsApp + Google Maps embed), Footer (navy, quick links, copyright, privacy, website), FloatingWhatsApp (appears on scroll), motion helpers
+- page.tsx: composes all sections + JSON-LD Organization schema, min-h-screen flex-col sticky-footer layout
+- Added: app/icon.svg favicon, sitemap.ts, updated robots.txt with sitemap
+- Fixed critical CSS bug: navy-texture was overriding bg-navy-gradient background-image (shorthand conflict) → converted navy-texture to ::before pseudo-element overlay; separated bg-color/bg-image in gradient utilities
+
+Verification (Agent Browser + VLM):
+- Hero: rich navy gradient, logo, title, tagline, 3 buttons, trust strip — premium 8/10
+- PDF Viewer: renders ACTUAL PDF content (Kingdom Tower, Vision 2030, LM logo) with toolbar (Fullscreen/Open/Download) + native viewer controls — PRIMARY FOCUS confirmed working
+- Services: 6 glassmorphism cards with gold icons, numbered, hover lift
+- Why Choose Us: navy bg, 5 items + CTA card, gold icons, excellent contrast
+- Client Logos: marquee animating (translateX -1605px confirmed), pause on hover
+- Stats: 4 animated counters (8+, 16+, 35+, 5,000+)
+- Contact: cards + WhatsApp CTA + Google Map (Al Khobar/Dhahran)
+- Footer: navy, copyright, privacy policy, website link, quick links
+- Floating WhatsApp button appears on scroll
+- Mobile (390px): stacked full-width buttons, hamburger menu works
+- Sticky footer confirmed (footerAtBottom: true)
+- Lint clean, no console errors, all routes 200, favicon/sitemap/robots served
