@@ -21,6 +21,7 @@ type LogoProps = {
  * logo variant optimized for light backgrounds.
  *
  * Control size via className height utilities, e.g. `h-10 sm:h-12`.
+ * Width auto-scales to preserve aspect ratio (4:1).
  */
 export function Logo({ className, variant = "dark" }: LogoProps) {
   const src = variant === "light" ? COMPANY.logoLightPath : COMPANY.logoPath;
@@ -31,6 +32,7 @@ export function Logo({ className, variant = "dark" }: LogoProps) {
       width={400}
       height={100}
       className={cn("h-10 w-auto select-none", className)}
+      style={{ width: "auto", height: "auto" }}
       priority
     />
   );

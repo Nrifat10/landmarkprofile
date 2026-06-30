@@ -56,6 +56,7 @@ function ClientCard({
         width={220}
         height={90}
         className="max-h-20 w-auto max-w-full object-contain opacity-70 transition-all duration-300 group-hover:opacity-100 group-hover:scale-105"
+        style={{ width: "auto", height: "auto" }}
         sizes="240px"
       />
     </div>

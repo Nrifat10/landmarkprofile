@@ -296,3 +296,32 @@ Stage Summary:
 - Scrolled navbar is now solid white (opaque) instead of translucent glass
 - Top state (over navy hero) remains transparent as before
 - Subtle gold bottom border + soft shadow maintain premium feel
+
+---
+Task ID: 13
+Agent: main
+Task: Check for errors
+
+Work Log:
+- Inspected dev.log, browser console, browser errors, and network requests
+- Found 3 items:
+  1. /favicon.ico 404 — transient (file exists, returns 200 on direct curl; was a stale reload artifact)
+  2. Google Maps "Al Khobar" URL in network log — stale cached iframe from before the Jubail address update; current code correctly uses Al Safat Al Jubail 35514 (verified via iframe.src)
+  3. Next.js Image warning: "/logo.png has width or height modified but not the other" — REAL issue, fixed
+  4. TypeError: Cannot convert undefined or null to object — from extractModulesFromTurbopackMessage (Next.js 16 Turbopack HMR dev-client bug, NOT application code; only affects dev hot-reload, not production)
+- Fixed Image warning: added style={{ width: "auto", height: "auto" }} to Logo.tsx and ClientLogos.tsx Image components so Next.js recognizes the aspect-ratio-preserving CSS sizing
+- After fresh reload (console cleared): zero errors, zero warnings
+
+Verification:
+- Browser errors: empty ✓
+- Console errors/warnings: none ✓
+- Map iframe src: Al Safat Al Jubail 35514 ✓
+- All sections present (top, profile, services, why-us, clients, contact) ✓
+- favicon.ico, logo.png, logo-light.png all return 200 ✓
+- Lint clean
+
+Stage Summary:
+- Fixed Next.js Image aspect-ratio warning by adding explicit width/height auto inline styles
+- Confirmed favicon 404 and old maps URL were stale reload artifacts (now resolved)
+- The Turbopack HMR TypeError is a known Next.js 16 dev-mode issue, not application code — does not affect production
+- Site is error-free after fresh reload
