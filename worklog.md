@@ -447,3 +447,22 @@ Stage Summary:
 - loho-01.png (all-gold) is used everywhere: top navbar, hero, footer
 - landmark logo gab.png (navy+gold) is used ONLY for the scrolled navbar
 - Setup verified at both file and DOM level, visually confirmed
+
+---
+Task ID: 19
+Agent: main
+Task: Use loho-01.png (all-gold) everywhere including scrolled navbar
+
+Work Log:
+- User wants loho-01.png used everywhere now, including the scrolled navbar (previously used navy+gold logo-light.png)
+- Verified uploaded loho-01.png is identical to current public/logo.png (already used in hero, footer, top navbar)
+- Removed the variant switching from Navbar: was variant={scrolled ? "light" : "dark"}, now just <Logo className="..."/> (defaults to variant="dark" = logo.png = loho-01.png)
+- Verified via DOM: both top state and scrolled state now load /logo.png ✓
+- VLM confirmed: same all-gold logo in both states, 9/10 visibility on navy AND white backgrounds
+- logo-light.png (navy+gold) is no longer referenced but kept in public/ (harmless, can be removed later if desired)
+- Lint clean
+
+Stage Summary:
+- Single logo (loho-01.png, all-gold) now used everywhere: top navbar, scrolled navbar, hero, footer
+- No more logo switching on scroll — consistent branding throughout
+- All-gold logo reads well on both navy hero and solid white scrolled navbar (9/10 each)
