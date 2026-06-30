@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Mail, Globe, Clock, ArrowRight } from "lucide-react";
+import { MapPin, Mail, Globe, Clock } from "lucide-react";
 import { COMPANY } from "./data";
 import { SectionHeading, Reveal } from "./motion";
 
@@ -48,24 +48,6 @@ export function Contact() {
                 label="Working Hours"
                 value="Sat – Thu • 8:00 AM – 6:00 PM"
               />
-
-              {/* Email CTA */}
-              <motion.a
-                href={`mailto:${COMPANY.email}`}
-                whileHover={{ y: -2 }}
-                className="group mt-2 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-navy to-navy-700 p-5 text-white shadow-premium"
-              >
-                <span className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/20">
-                    <Mail className="h-6 w-6 text-gold" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-bold">Email Us</span>
-                    <span className="block text-xs text-white/80">{COMPANY.email}</span>
-                  </span>
-                </span>
-                <ArrowRight className="h-5 w-5 text-gold transition-transform group-hover:translate-x-1" />
-              </motion.a>
             </div>
           </Reveal>
 

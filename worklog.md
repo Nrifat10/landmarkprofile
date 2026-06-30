@@ -224,3 +224,20 @@ Stage Summary:
 - New premium CEO Message section added
 - Stats section got a proper heading
 - Overall design quality significantly improved across desktop + mobile
+
+---
+Task ID: 9
+Agent: main
+Task: Remove the "Email Us" navy CTA card from Contact section (per uploaded screenshot)
+
+Work Log:
+- Analyzed uploaded screenshot → identified the dark navy "Email Us" CTA card (envelope icon + "Email Us" + email + gold arrow) as the element to remove
+- Removed the <motion.a> Email Us CTA block from Contact.tsx
+- Removed now-unused ArrowRight import
+- Verified via DOM: "Email Us" link no longer present ("removed")
+- VLM confirmed: CTA card gone, 4 contact cards (Address, Email, Website, Working Hours) + map remain, layout clean and balanced
+- Lint clean, no errors
+
+Stage Summary:
+- "Email Us" navy CTA card fully removed from Contact section
+- Contact section now shows 4 contact rows + Google Map in a clean 2-column layout
