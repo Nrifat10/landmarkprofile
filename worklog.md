@@ -259,3 +259,24 @@ Stage Summary:
 - Logo now renders as the real, authentic brand asset with ZERO filters or effects
 - The brightness filter that was altering the logo's appearance has been completely removed
 - Logo shows true navy + gold colors everywhere (navbar, hero, footer)
+
+---
+Task ID: 11
+Agent: main
+Task: Use the uploaded "landmark logo gab.png" variant for the scrolled navbar
+
+Work Log:
+- Detected newly uploaded "landmark logo gab.png" (different MD5 from logo.png) — an alternate logo variant
+- Copied to public/logo-light.png (RGBA, transparent, 1667x417)
+- Added logoLightPath: "/logo-light.png" to COMPANY data
+- Updated Logo.tsx with a `variant` prop: "dark" (default, main logo) vs "light" (alternate variant for white backgrounds). No filters/effects — both render the authentic brand assets as-is.
+- Updated Navbar: variant={scrolled ? "light" : "dark"} — main logo over navy hero (top), light variant over white glass (scrolled)
+- Verified via DOM: top state src=/logo.png, scrolled state src=/logo-light.png ✓
+- VLM confirmed: both states show authentic logos (9/10 each), no wash-out/effects, scrolled uses a distinct real variant (not a filtered version)
+- Lint clean, logo-light.png returns 200
+
+Stage Summary:
+- Scrolled navbar now uses the uploaded "landmark logo gab.png" variant (public/logo-light.png)
+- Top navbar (over navy hero) keeps the main logo.png
+- Both logos are authentic brand assets — zero filters or effects
+- Logo switches automatically based on scroll state

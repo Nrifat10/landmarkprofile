@@ -18,6 +18,7 @@ export const COMPANY = {
   },
   ceo: "Kazi Nazmul",
   logoPath: "/logo.png",
+  logoLightPath: "/logo-light.png",
   pdfPath: "/profiles/landmark-company-profile.pdf",
   domain: "profile.landmarkgulf.com",
   established: "2017",

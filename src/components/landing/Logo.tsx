@@ -4,6 +4,12 @@ import { COMPANY } from "./data";
 
 type LogoProps = {
   className?: string;
+  /**
+   * "dark" (default): the main logo, for dark/navy backgrounds (hero, footer).
+   * "light": the alternate logo variant, for light/white backgrounds
+   *   (e.g. the scrolled navbar with white glass background).
+   */
+  variant?: "dark" | "light";
 };
 
 /**
@@ -11,12 +17,16 @@ type LogoProps = {
  * Official company logo (navy + gold monogram + wordmark, transparent PNG).
  * Rendered as-is with NO filters or effects — the authentic brand asset.
  *
+ * Pass `variant="light"` over white/light backgrounds to use the alternate
+ * logo variant optimized for light backgrounds.
+ *
  * Control size via className height utilities, e.g. `h-10 sm:h-12`.
  */
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, variant = "dark" }: LogoProps) {
+  const src = variant === "light" ? COMPANY.logoLightPath : COMPANY.logoPath;
   return (
     <Image
-      src={COMPANY.logoPath}
+      src={src}
       alt="Landmark Inter Gulf LLC"
       width={400}
       height={100}
