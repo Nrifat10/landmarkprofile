@@ -28,7 +28,7 @@ export function Hero() {
         >
           <div className="relative flex items-center justify-center">
             <div className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gold/15 blur-3xl" />
-            <Logo className="h-12 drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:h-16" />
+            <Logo variant="onDark" className="h-12 sm:h-16" />
           </div>
         </motion.div>
 

@@ -137,3 +137,32 @@ Stage Summary:
 - Navbar text now clearly visible in BOTH states: white over navy hero (top), navy over white glass (scrolled)
 - Applies to: nav links, Download Profile button, hamburger menu icon (mobile)
 - Gold logo drop-shadow (from Task 3) still provides definition in both states
+
+---
+Task ID: 6
+Agent: main
+Task: Replace logo with newly uploaded "landmark logo.png"
+
+Work Log:
+- Analyzed new logo: navy+gold (navy "LANDMARK" text with gold "A"s, gold "INTER GULF LLC" + decorative lines, geometric M/L monogram). Transparent PNG 1667x417.
+- Identified issue: navy "LANDMARK" text is invisible on navy backgrounds (hero, footer) — verified 4/10 visibility on navy hero before fix.
+- Replaced public/logo.png with the new logo
+- Rewrote Logo.tsx with a new `variant` prop:
+  - "auto" (default): plain logo for light/white backgrounds
+  - "onDark": wraps logo in a subtle frosted-glass pill (bg-white/12, ring-white/20, backdrop-blur) so the navy wordmark has a light surface to render against over navy backgrounds — preserves authentic brand colors
+- Applied variant="onDark" to: Navbar (top state only, switches to "auto" when scrolled), Hero (centered logo), Footer
+- Removed old drop-shadow filter (no longer needed — the frosted pill provides separation)
+- Regenerated ALL favicons from the new logo: auto-detected monogram bounding box, tight square crop centered on navy bg → favicon.ico (16+32), favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png (180), android-chrome-192x192.png, android-chrome-512x512.png
+
+Verification (Agent Browser + VLM):
+- Hero logo (onDark pill): 9/10 — both LANDMARK + INTER GULF LLC readable on navy
+- Navbar scrolled (auto, plain): 8/10 — clean on white glass
+- Footer logo (onDark pill): readable, no issues
+- Mobile: logo visible in both states (pill at top, plain when scrolled)
+- Favicons: regenerated, centered, professional monogram on navy
+- Lint clean, no console errors, favicon.ico + logo.png both 200
+
+Stage Summary:
+- New navy+gold logo deployed everywhere (navbar, hero, footer, favicons, webmanifest)
+- Frosted-glass "onDark" variant solves the navy-on-navy contrast problem elegantly without altering the authentic brand logo
+- Logo now clearly visible on ALL backgrounds (navy hero, white sections, navy footer) across desktop + mobile
