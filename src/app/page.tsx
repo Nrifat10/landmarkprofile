@@ -7,7 +7,6 @@ import { ClientLogos } from "@/components/landing/ClientLogos";
 import { Stats } from "@/components/landing/Stats";
 import { Contact } from "@/components/landing/Contact";
 import { Footer } from "@/components/landing/Footer";
-import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
 import { COMPANY } from "@/components/landing/data";
 
 const jsonLd = {
@@ -15,16 +14,16 @@ const jsonLd = {
   "@type": "Organization",
   name: COMPANY.name,
   url: "https://profile.landmarkgulf.com",
-  logo: "https://profile.landmarkgulf.com/logo.svg",
+  logo: "https://profile.landmarkgulf.com/logo.png",
   description: COMPANY.description,
   email: COMPANY.email,
-  telephone: COMPANY.phone,
   foundingDate: COMPANY.established,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Al Khobar",
-    addressRegion: "Eastern Province",
+    streetAddress: "Al Safat, Al Jubail 35514",
+    addressLocality: "Al Jubail",
     addressCountry: "SA",
+    postalCode: "35514",
   },
   sameAs: [COMPANY.websiteUrl],
 };
@@ -47,7 +46,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 }

@@ -1,19 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  MessageCircle,
-  Globe,
-  Clock,
-} from "lucide-react";
+import { MapPin, Mail, Globe, Clock, ArrowRight } from "lucide-react";
 import { COMPANY } from "./data";
 import { SectionHeading, Reveal } from "./motion";
 
 const MAPS_EMBED =
-  "https://www.google.com/maps?q=Al+Khobar+Eastern+Province+Saudi+Arabia&z=11&output=embed";
+  "https://www.google.com/maps?q=Al+Safat+Al+Jubail+35514+Saudi+Arabia&z=12&output=embed";
 
 export function Contact() {
   return (
@@ -39,12 +32,6 @@ export function Contact() {
                 href={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.address.full)}`}
               />
               <ContactRow
-                icon={<Phone className="h-5 w-5" />}
-                label="Phone"
-                value={COMPANY.phone}
-                href={COMPANY.phoneHref}
-              />
-              <ContactRow
                 icon={<Mail className="h-5 w-5" />}
                 label="Email"
                 value={COMPANY.email}
@@ -62,24 +49,22 @@ export function Contact() {
                 value="Sat – Thu • 8:00 AM – 6:00 PM"
               />
 
-              {/* WhatsApp CTA */}
+              {/* Email CTA */}
               <motion.a
-                href={COMPANY.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${COMPANY.email}`}
                 whileHover={{ y: -2 }}
-                className="group mt-2 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#1f8f4e] to-[#25d366] p-5 text-white shadow-[0_10px_30px_-10px_rgba(37,211,102,0.6)]"
+                className="group mt-2 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-navy to-navy-700 p-5 text-white shadow-premium"
               >
                 <span className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/20">
-                    <MessageCircle className="h-6 w-6" />
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/20">
+                    <Mail className="h-6 w-6 text-gold" />
                   </span>
                   <span>
-                    <span className="block text-sm font-bold">Chat on WhatsApp</span>
-                    <span className="block text-xs text-white/85">{COMPANY.whatsapp}</span>
+                    <span className="block text-sm font-bold">Email Us</span>
+                    <span className="block text-xs text-white/80">{COMPANY.email}</span>
                   </span>
                 </span>
-                <span className="text-2xl transition-transform group-hover:translate-x-1">→</span>
+                <ArrowRight className="h-5 w-5 text-gold transition-transform group-hover:translate-x-1" />
               </motion.a>
             </div>
           </Reveal>

@@ -19,18 +19,16 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
 
       <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center px-4 pb-20 pt-32 text-center sm:px-6 lg:px-8">
-        {/* Logo mark */}
+        {/* Logo */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.85, y: 12 }}
+          initial={{ opacity: 0, scale: 0.92, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mb-8"
         >
-          <div className="relative">
-            <div className="absolute inset-0 -z-10 rounded-full bg-gold/20 blur-2xl" />
-            <div className="flex h-28 w-28 items-center justify-center rounded-2xl border border-gold/30 bg-white/5 backdrop-blur-sm sm:h-32 sm:w-32">
-              <Logo variant="mark" className="scale-150" />
-            </div>
+          <div className="relative flex items-center justify-center">
+            <div className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gold/15 blur-3xl" />
+            <Logo className="h-12 drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:h-16" />
           </div>
         </motion.div>
 

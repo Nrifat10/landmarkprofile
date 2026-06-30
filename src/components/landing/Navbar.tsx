@@ -40,7 +40,7 @@ export function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center" aria-label="Landmark Inter Gulf LLC — home">
-          <Logo variant="full" tone="dark" />
+          <Logo />
         </a>
 
         {/* Desktop nav */}

@@ -2,7 +2,7 @@
 
 import { Logo } from "./Logo";
 import { COMPANY } from "./data";
-import { Phone, Mail, Globe, MapPin, ArrowUp } from "lucide-react";
+import { Mail, Globe, MapPin, ArrowUp } from "lucide-react";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           {/* Brand */}
           <div>
-            <Logo variant="full" tone="light" />
+            <Logo className="h-12" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               {COMPANY.tagline}. Delivering excellence across the Kingdom of Saudi Arabia.
             </p>
@@ -58,15 +58,6 @@ export function Footer() {
               Contact
             </h4>
             <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a
-                  href={COMPANY.phoneHref}
-                  className="flex items-center gap-2.5 text-white/65 transition-colors hover:text-gold"
-                >
-                  <Phone className="h-4 w-4 shrink-0 text-gold" />
-                  {COMPANY.phone}
-                </a>
-              </li>
               <li>
                 <a
                   href={`mailto:${COMPANY.email}`}

@@ -48,3 +48,31 @@ Verification (Agent Browser + VLM):
 - Mobile (390px): stacked full-width buttons, hamburger menu works
 - Sticky footer confirmed (footerAtBottom: true)
 - Lint clean, no console errors, all routes 200, favicon/sitemap/robots served
+
+---
+Task ID: 2
+Agent: main
+Task: Remove phone number, update address to "Al Safat, Al Jubail 35514", replace logo + favicons with uploaded files
+
+Work Log:
+- Copied uploaded files to /public: logo.png (loho-01.png), favicon.ico, apple-touch-icon.png, favicon-16/32x32.png, android-chrome-192/512x512.png, site.webmanifest
+- Removed /src/app/icon.svg (replaced by provided favicon set)
+- Updated site.webmanifest: name "Landmark Inter Gulf LLC", short_name "Landmark", theme_color #0B2343 (navy), background #ffffff, start_url "/"
+- Updated layout.tsx metadata: added manifest + icons (favicon.ico, 16/32 png, apple-touch-icon)
+- Rewrote Logo.tsx to use next/image with the official gold wordmark PNG (works on navy + white backgrounds)
+- Updated data.ts: removed phone, phoneHref, whatsapp, whatsappHref; added logoPath; address → "Al Safat, Al Jubail 35514"
+- Hero.tsx: redesigned logo area (removed framed monogram box → clean gold wordmark with drop-shadow + gold glow)
+- Navbar.tsx: simplified Logo usage (removed tone prop)
+- Footer.tsx: removed phone contact row, updated Logo usage
+- Contact.tsx: removed phone row, removed WhatsApp row + WhatsApp CTA card → replaced with navy "Email Us" CTA; map query → Al Safat Al Jubail 35514
+- page.tsx: removed FloatingWhatsApp import/component; updated JSON-LD (removed telephone, logo → /logo.png, address → Al Safat Al Jubail 35514 with postalCode 35514)
+- Deleted FloatingWhatsApp.tsx (no longer needed)
+
+Stage Summary:
+- Phone number fully removed (contact cards, footer, floating button, JSON-LD)
+- WhatsApp button + floating chat removed entirely (was same phone number)
+- Address updated everywhere to "Al Safat, Al Jubail 35514, Kingdom of Saudi Arabia"
+- Google Map now centered on Al Safat, Al Jubail 35514
+- Official company logo (gold wordmark PNG) applied to navbar, hero, footer
+- Full favicon set (ico + 16/32/180/192/512 png) + webmanifest installed with navy theme color
+- Lint clean, no console errors, all assets 200, mobile + desktop verified via Agent Browser + VLM
