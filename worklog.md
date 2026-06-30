@@ -466,3 +466,26 @@ Stage Summary:
 - Single logo (loho-01.png, all-gold) now used everywhere: top navbar, scrolled navbar, hero, footer
 - No more logo switching on scroll — consistent branding throughout
 - All-gold logo reads well on both navy hero and solid white scrolled navbar (9/10 each)
+
+---
+Task ID: 20
+Agent: main
+Task: Restore logo switching — loho-01.png everywhere, landmark logo gab.png for scrolled navbar only
+
+Work Log:
+- User clarified: loho-01.png (white+gold) used on the full website, landmark logo gab.png (navy+gold) used ONLY for the scrolled navbar
+- This is the correct setup because loho-01.png has WHITE "LANDMARK" text which is invisible on the white scrolled navbar — so the navy+gold logo-light.png is needed there
+- In Task 19 I had removed the variant switching (single logo everywhere), which made the white text invisible on the scrolled white navbar. Now restoring the proper switching.
+- Restored Navbar: variant={scrolled ? "light" : "dark"}
+  - Top navbar (navy hero): variant="dark" → /logo.png (loho-01.png, white+gold)
+  - Scrolled navbar (white): variant="light" → /logo-light.png (landmark logo gab.png, navy+gold)
+- Hero + Footer: default variant="dark" → /logo.png (loho-01.png, white+gold) — unchanged
+- Verified via DOM: top loads /logo.png, scrolled loads /logo-light.png ✓
+- VLM confirmed: top = white+gold logo readable on navy (9/10), scrolled = navy+gold logo readable on white (9/10) ✓
+- Lint clean
+
+Stage Summary:
+- loho-01.png (white+gold) used everywhere: hero, footer, top navbar (all navy backgrounds)
+- landmark logo gab.png (navy+gold) used ONLY for scrolled navbar (white background)
+- Both logos fully readable in their respective contexts (9/10 each)
+- Note: user must hard-refresh browser (Ctrl+Shift+R) to see changes if cached
