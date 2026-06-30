@@ -397,3 +397,32 @@ Stage Summary:
 - All-gold logo now used everywhere (hero, footer, top navbar) — gold reads beautifully on navy
 - Navy+gold ("golden blue") logo used only for scrolled navbar — navy text reads well on white
 - Automatic switching based on scroll state, no filters/effects on any logo
+
+---
+Task ID: 17
+Agent: main
+Task: Final cleanup + Vercel/git readiness + SEO/sitemap/robots verification + mobile-first check
+
+Work Log:
+- Verified logo setup: public/logo.png = loho-01.png (all-gold, everywhere); public/logo-light.png = landmark logo gab.png (navy+gold, scrolled navbar only). Navbar variant={scrolled ? "light" : "dark"} correct.
+- CLEANUP: removed 77 verification screenshots from upload/ (43MB → 15MB). Kept only original source assets (PDF, logos, favicons, client logos zip).
+- .gitignore updated: added /upload/, /db/, /examples/, /worklog.md, Caddyfile (sandbox/local-only files that shouldn't deploy to Vercel)
+- Project structure verified: next.config.ts has output:"standalone" (Vercel-ready), no app code imports the database (db.ts/prisma are unused scaffold — won't break deploy)
+- SEO verified (all rendering in <head>):
+  - Title + description + keywords ✓
+  - OpenGraph (title, description, url, siteName, type, locale) ✓
+  - Twitter card (summary_large_image) ✓
+  - Canonical URL ✓
+  - JSON-LD Organization schema (name, url, logo, email, foundingDate, PostalAddress) ✓
+  - Icons: favicon.ico + 16/32 PNG + apple-touch-icon ✓
+  - Manifest: /site.webmanifest (navy theme) ✓
+- sitemap.xml: valid XML, correct URL, monthly changefreq, priority 1 ✓
+- robots.txt: allows all bots + references sitemap.xml ✓
+- Mobile-first verified (390px): Hero 8/10, Services 9/10, Contact 9/10 — no overflow, proper touch targets, single-column stacking
+- Final: lint clean, zero browser errors, zero console warnings, all 7 assets return 200, all 6 section IDs present
+
+Stage Summary:
+- Project is Vercel-deployment ready: clean .gitignore, standalone output, comprehensive SEO, valid sitemap/robots, mobile-first verified
+- Upload folder cleaned to only source assets (15MB, all gitignored)
+- All source files tracked, only .gitignore changed since last commit
+- Logo setup preserved: all-gold everywhere, navy+gold for scrolled navbar
