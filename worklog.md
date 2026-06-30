@@ -325,3 +325,25 @@ Stage Summary:
 - Confirmed favicon 404 and old maps URL were stale reload artifacts (now resolved)
 - The Turbopack HMR TypeError is a known Next.js 16 dev-mode issue, not application code — does not affect production
 - Site is error-free after fresh reload
+
+---
+Task ID: 14
+Agent: main
+Task: Fix logo being too big
+
+Work Log:
+- Diagnosed: the style={{ width: "auto", height: "auto" }} added in Task 13 to fix the Next.js Image warning was OVERRIDING the Tailwind height classes (h-9, h-12) because inline styles win over classes. Result: logos rendered at intrinsic 400x100 → navbar 159px, hero 160px, footer 95px (way too big).
+- Fix: rewrote Logo.tsx to wrap the <Image> in a <span> with the height className (e.g. h-10), and the Image itself uses h-full w-auto. This satisfies Next.js Image's aspect-ratio requirement (no warning) AND respects the className height.
+- Removed the problematic inline style from ClientLogos.tsx Image (reverted to max-h-20 max-w-full without inline width/height auto)
+- Verified logo sizes via getBoundingClientRect:
+  - Navbar: 40px tall (was 159px) ✓
+  - Hero: 64px tall (was 160px) ✓
+  - Footer: 48px tall (was 95px) ✓
+- VLM confirmed: navbar logo reasonably small, hero logo appropriately sized, layout balanced, no issues
+- Console: zero Image warnings ✓
+- Lint clean
+
+Stage Summary:
+- Logo sizes fixed: navbar 40px, hero 64px, footer 48px — all balanced and proportional
+- Root cause was the inline style override from the previous Image-warning fix; resolved by using a wrapper span pattern
+- No console warnings, no errors
