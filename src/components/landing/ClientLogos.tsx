@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { CLIENTS } from "./data";
 import { SectionHeading } from "./motion";
 
 export function ClientLogos() {
+  // Duplicate for seamless infinite loop
   const list = [...CLIENTS, ...CLIENTS];
   return (
     <section
@@ -14,7 +16,7 @@ export function ClientLogos() {
         <SectionHeading
           eyebrow="Trusted By"
           title={<>Our <span className="text-gold-gradient">Clients</span></>}
-          description="Proud to support leading international contractors on landmark projects across the Kingdom."
+          description="Proud to support leading organisations and international contractors on landmark projects across the Kingdom."
         />
       </div>
 
@@ -25,28 +27,37 @@ export function ClientLogos() {
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#fbf9f4] to-transparent sm:w-32" />
 
         <div
-          className="flex w-max animate-marquee items-center gap-4 px-4"
-          style={{ ["--marquee-duration" as string]: "42s" }}
+          className="flex w-max animate-marquee items-center gap-5 px-4"
+          style={{ ["--marquee-duration" as string]: "55s" }}
         >
-          {list.map((name, i) => (
-            <ClientCard key={`${name}-${i}`} name={name} />
+          {list.map((client, i) => (
+            <ClientCard key={`${client.name}-${i}`} client={client} />
           ))}
         </div>
       </div>
 
       <p className="mt-8 text-center text-xs text-muted-foreground">
-        Hover to pause • Slide to explore our project partners
+        Hover to pause • {CLIENTS.length} valued partners and counting
       </p>
     </section>
   );
 }
 
-function ClientCard({ name }: { name: string }) {
+function ClientCard({
+  client,
+}: {
+  client: { name: string; logo: string };
+}) {
   return (
-    <div className="group flex h-24 w-56 shrink-0 items-center justify-center rounded-xl border border-navy/10 bg-white/70 px-6 backdrop-blur-sm transition-all duration-300 hover:border-gold/40 hover:shadow-premium sm:w-64">
-      <span className="text-center font-display text-base font-semibold text-navy/70 transition-colors duration-300 group-hover:text-navy sm:text-lg">
-        {name}
-      </span>
+    <div className="group relative flex h-28 w-52 shrink-0 items-center justify-center rounded-2xl border border-navy/8 bg-white px-6 shadow-[0_2px_12px_-4px_rgba(11,35,67,0.1)] transition-all duration-300 hover:border-gold/40 hover:shadow-[0_8px_28px_-8px_rgba(11,35,67,0.18)] sm:h-32 sm:w-60">
+      <Image
+        src={client.logo}
+        alt={`${client.name} logo`}
+        width={220}
+        height={90}
+        className="max-h-20 w-auto max-w-full object-contain opacity-70 transition-all duration-300 group-hover:opacity-100 group-hover:scale-105"
+        sizes="240px"
+      />
     </div>
   );
 }

@@ -191,3 +191,36 @@ Stage Summary:
 - Logo box/pill fully removed everywhere
 - Logo now renders plainly (no container) on all backgrounds, with a subtle brightness filter on dark sections so the navy wordmark stays readable
 - Works on desktop + mobile, hero + navbar + footer
+
+---
+Task ID: 8
+Agent: main
+Task: Use uploaded client logos ZIP for slider + improve overall design quality
+
+Work Log:
+- Extracted CLIENTTS LOGO.zip → 25 client logos (Aramco, SABIC, Marafiq, Saudi Electricity, Samsung C&T, SEPCO, Sinohydro, Sinopec, Doosan, Hanwha, SK E&C, Tecnimont, Petro Rabigh, Archirodon, Red Sea Global, Amaala, SASREF, Sipchem, Wison, TIEJUN, BFIM, NHME, SWCC, KSA, Samsung Engineering)
+- Converted all 25 to optimized PNGs (white bg) in /public/clients/client-01.png ... client-25.png
+- Rebuilt ClientLogos.tsx: replaced text-based cards with actual logo <Image> elements, auto-scroll marquee (55s duration), pause on hover, opacity 70%→100% on hover + scale, refined card styling
+- Updated data.ts CLIENTS array to {name, logo} objects
+
+Design Quality Improvements:
+- HERO: added "Proudly Contributing to Vision 2030" animated badge (pinging gold dot), radial spotlight overlay, glass stats strip (8+ Years / 16+ Projects / 5000+ Workforce with dividers + icons), refined trust line with Jubail address, removed redundant eyebrow
+- NEW CEO MESSAGE section (CeoMessage.tsx): premium quote card with navy quote-mark icon, gold gradient card bg, "People. Performance. Partnership. That's our promise." headline, CEO mission text, "Together, we build today for a stronger tomorrow" italic closer, Kazi Nazmul signature with avatar
+- STATS: added "By The Numbers / Our Impact" section heading + description, enhanced card hover (translate-y-1.5, larger corner accent)
+- Page flow refined: Hero → PDF → Services → Why Us → Stats → CEO Message → Clients → Contact → Footer
+
+Verification (Agent Browser + VLM):
+- Hero: Vision 2030 badge ✓, logo ✓, glass stats strip ✓ — 8/10
+- Client logos: actual logo images (NHME, Saudi Electricity, Amaala, Doosan visible) ✓, marquee animating (translateX -5805px) ✓ — 7/10
+- CEO Message: quote icon, headline, CEO signature ✓ — 9/10
+- Stats: "Our Impact" heading, 4 animated cards ✓ — 8/10
+- Mobile hero: Vision 2030 badge, logo, stats strip, buttons ✓
+- Mobile clients: actual logo images (DOOSAN visible) ✓
+- Lint clean, no console errors, all assets 200
+
+Stage Summary:
+- Client logos slider now uses 25 real company logos from the ZIP (auto-scroll, pause on hover)
+- Hero upgraded with Vision 2030 badge + glass stats strip + radial spotlight
+- New premium CEO Message section added
+- Stats section got a proper heading
+- Overall design quality significantly improved across desktop + mobile

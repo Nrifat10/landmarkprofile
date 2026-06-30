@@ -3,8 +3,9 @@ import { Hero } from "@/components/landing/Hero";
 import { PdfViewer } from "@/components/landing/PdfViewer";
 import { Services } from "@/components/landing/Services";
 import { WhyChooseUs } from "@/components/landing/WhyChooseUs";
-import { ClientLogos } from "@/components/landing/ClientLogos";
 import { Stats } from "@/components/landing/Stats";
+import { CeoMessage } from "@/components/landing/CeoMessage";
+import { ClientLogos } from "@/components/landing/ClientLogos";
 import { Contact } from "@/components/landing/Contact";
 import { Footer } from "@/components/landing/Footer";
 import { COMPANY } from "@/components/landing/data";
@@ -41,8 +42,9 @@ export default function Home() {
         <PdfViewer />
         <Services />
         <WhyChooseUs />
-        <ClientLogos />
         <Stats />
+        <CeoMessage />
+        <ClientLogos />
         <Contact />
       </main>
       <Footer />
