@@ -347,3 +347,27 @@ Stage Summary:
 - Logo sizes fixed: navbar 40px, hero 64px, footer 48px — all balanced and proportional
 - Root cause was the inline style override from the previous Image-warning fix; resolved by using a wrapper span pattern
 - No console warnings, no errors
+
+---
+Task ID: 15
+Agent: main
+Task: Restore original uploaded favicons (replace the ones I generated from logo crop)
+
+Work Log:
+- In Task 6 I had regenerated all favicons from a logo monogram crop. The user wanted their original uploaded favicons restored.
+- Compared all 6 files: all DIFFERENT (my generated versions vs original uploads)
+- Copied all 6 original uploaded favicons to /public:
+  - favicon.ico (15406 bytes, multi-size Windows icon 16+32)
+  - favicon-16x16.png (629 bytes)
+  - favicon-32x32.png (1275 bytes)
+  - apple-touch-icon.png (9926 bytes, 180x180)
+  - android-chrome-192x192.png (11193 bytes)
+  - android-chrome-512x512.png (37790 bytes)
+- Verified all 6 MD5 hashes match the uploads ✓
+- All return HTTP 200 ✓
+- Head links correctly reference them (icon, apple-touch-icon, manifest) ✓
+- VLM confirmed: navy "M" + gold "L" monogram brand favicon ✓
+
+Stage Summary:
+- All favicons restored to the user's original uploaded versions
+- Browser tab will now show the authentic brand favicon (navy + gold LM monogram)
