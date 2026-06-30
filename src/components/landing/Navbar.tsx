@@ -58,7 +58,12 @@ export function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="group relative text-sm font-medium text-navy/80 transition-colors hover:text-navy"
+              className={cn(
+                "group relative text-sm font-medium transition-colors",
+                scrolled
+                  ? "text-navy/80 hover:text-navy"
+                  : "text-white/90 hover:text-white"
+              )}
             >
               {l.label}
               <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-gold transition-all duration-300 group-hover:w-full" />
@@ -70,7 +75,12 @@ export function Navbar() {
           <a
             href={COMPANY.pdfPath}
             download
-            className="group inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white shadow-premium transition-all hover:bg-navy-700 hover:shadow-gold"
+            className={cn(
+              "group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-premium transition-all hover:shadow-gold",
+              scrolled
+                ? "bg-navy text-white hover:bg-navy-700"
+                : "border border-gold/50 bg-white/5 text-white backdrop-blur-sm hover:bg-gold hover:text-navy"
+            )}
           >
             <FileText className="h-4 w-4 text-gold transition-transform group-hover:scale-110" />
             Download Profile
@@ -80,7 +90,12 @@ export function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy/5 text-navy lg:hidden"
+          className={cn(
+            "inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden",
+            scrolled
+              ? "bg-navy/5 text-navy hover:bg-navy/10"
+              : "bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
+          )}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >

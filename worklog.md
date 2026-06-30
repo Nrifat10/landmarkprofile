@@ -117,3 +117,23 @@ Stage Summary:
 - Email Us CTA: white "Email Us" + email text now clearly visible on navy gradient background
 - All gradient-based elements site-wide now render correctly (were silently broken before)
 - Lint clean, no console errors, desktop + mobile verified
+
+---
+Task ID: 5
+Agent: main
+Task: Fix navbar text not visible at top (over navy hero)
+
+Work Log:
+- Root cause: at the top (transparent navbar over navy hero), nav links used `text-navy/80`, hamburger used `text-navy`, Download Profile button used `bg-navy` — all navy-on-navy = invisible. Only became visible when scrolled (white glass bg).
+- Fix: made all navbar text/button colors conditional on `scrolled` state:
+  - Nav links: white/90 (top) → navy/80 (scrolled)
+  - Download Profile button: gold-bordered outline w/ white text + backdrop blur (top) → solid navy w/ white text (scrolled)
+  - Hamburger: white icon on white/10 blur bg (top) → navy icon on navy/5 bg (scrolled)
+- Verified via computed styles: top → hamburger rgb(255,255,255) + nav links white/0.9; scrolled → hamburger rgb(11,35,67) + nav links navy/0.8. Confirmed switching works.
+- VLM verification: top state 9/10, scrolled state 10/10. Mobile navbar (logo + hamburger) visible in both states.
+- Lint clean, no console errors.
+
+Stage Summary:
+- Navbar text now clearly visible in BOTH states: white over navy hero (top), navy over white glass (scrolled)
+- Applies to: nav links, Download Profile button, hamburger menu icon (mobile)
+- Gold logo drop-shadow (from Task 3) still provides definition in both states
