@@ -34,7 +34,7 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "glass-card border-b border-gold/15 py-2.5"
+          ? "border-b border-gold/20 bg-white py-2.5 shadow-[0_4px_24px_-12px_rgba(11,35,67,0.18)]"
           : "border-b border-transparent py-4"
       )}
     >

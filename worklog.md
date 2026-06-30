@@ -280,3 +280,19 @@ Stage Summary:
 - Top navbar (over navy hero) keeps the main logo.png
 - Both logos are authentic brand assets — zero filters or effects
 - Logo switches automatically based on scroll state
+
+---
+Task ID: 12
+Agent: main
+Task: Make scrolled navbar solid white (was translucent glass)
+
+Work Log:
+- Replaced the scrolled navbar class from "glass-card" (translucent white w/ backdrop-blur) to "bg-white" (solid white) with a subtle gold border + soft shadow for definition
+- Verified via computed styles: bgColor rgb(255,255,255), backgroundImage none ✓
+- VLM confirmed: solid white background, logo + nav links + button all readable (9/10)
+- Lint clean
+
+Stage Summary:
+- Scrolled navbar is now solid white (opaque) instead of translucent glass
+- Top state (over navy hero) remains transparent as before
+- Subtle gold bottom border + soft shadow maintain premium feel
