@@ -96,3 +96,24 @@ Stage Summary:
 - Footer headings (QUICK LINKS, CONTACT), links, contact values, copyright all readable on navy
 - Section headings, card titles/descriptions, stat numbers, client names all readable
 - Lint clean, zero console errors
+
+---
+Task ID: 4
+Agent: main
+Task: Fix "Email Us / info@landmarkgulf.com not visible" on the navy CTA card
+
+Work Log:
+- Inspected the Email Us CTA computed styles → discovered backgroundImage: "none" (the navy gradient was NOT being applied at all)
+- Root cause: `from-navy`, `to-navy-700`, `from-gold/15`, `to-gold/5` are Tailwind gradient color-stop utilities, but `navy` and `gold` were only defined as custom `.bg-navy`/`.text-gold` utility classes — NOT registered as theme colors. So gradient stops resolved to nothing → transparent backgrounds → white text on white page = invisible.
+- Fix: registered navy + gold as proper theme colors in globals.css @theme inline block:
+  --color-navy: #0B2343; --color-navy-700: #13315C; --color-navy-600: #1c3f6b;
+  --color-gold: #C89B3C; --color-gold-light: #E0B85A;
+  This makes ALL Tailwind color utilities (bg-, text-, border-, from-, to-, via-) work natively for navy/gold.
+- Verified via computed styles: Email Us CTA bgImage now "linear-gradient(to right, rgb(11,35,67)...)" ✓
+- Verified via VLM: "Email Us" title + email address now clearly visible (9/10) on desktop AND mobile
+- This fix also resolved the SAME hidden gradient bug across the entire site (previously invisible/transparent): service card icons (6), contact row icons (4), Why-Choose-Us CTA card — all now render proper navy/gold gradients
+
+Stage Summary:
+- Email Us CTA: white "Email Us" + email text now clearly visible on navy gradient background
+- All gradient-based elements site-wide now render correctly (were silently broken before)
+- Lint clean, no console errors, desktop + mobile verified
