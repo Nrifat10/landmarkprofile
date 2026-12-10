@@ -2,109 +2,67 @@
 
 import { Logo } from "./Logo";
 import { COMPANY } from "./data";
-import { Mail, Globe, MapPin, ArrowUp } from "lucide-react";
+import { ArrowUp, Globe, Mail, Phone } from "lucide-react";
 
 export function Footer() {
   const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-navy-gradient navy-texture relative mt-auto overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
-
-      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-          {/* Brand */}
-          <div>
-            <Logo className="h-12" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              {COMPANY.tagline}. Delivering excellence across the Kingdom of Saudi Arabia.
+    <footer className="bg-navy-surface border-t border-white/10 text-white pb-24 md:pb-10">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+          {/* Brand & Legal IDs */}
+          <div className="max-w-sm">
+            <Logo className="h-8" />
+            <p dir="rtl" className="mt-2.5 w-fit text-left text-sm font-medium text-gold-light/90">
+              {COMPANY.arabicName}
             </p>
+            <p className="mt-2 text-xs leading-relaxed text-white/60">
+              Saudi Aramco Registered Vendor No. {COMPANY.aramcoVendorNo} • Unified
+              No. {COMPANY.unifiedNo} • CR {COMPANY.crNumber}
+            </p>
+          </div>
+
+          {/* Quick Contact Links */}
+          <div className="flex flex-col gap-2 text-xs text-white/70">
             <a
-              href="#top"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/30 px-4 py-2 text-xs font-semibold text-gold transition-colors hover:bg-gold/10"
+              href={COMPANY.telephoneHref}
+              className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"
             >
-              <ArrowUp className="h-3.5 w-3.5" />
-              Back to top
+              <Phone className="h-3.5 w-3.5 text-gold" />
+              {COMPANY.telephone}
             </a>
-          </div>
-
-          {/* Quick links */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-luxury text-gold">
-              Quick Links
-            </h4>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {[
-                { label: "Company Profile", href: "#profile" },
-                { label: "Our Services", href: "#services" },
-                { label: "Why Choose Us", href: "#why-us" },
-                { label: "Our Clients", href: "#clients" },
-                { label: "Contact", href: "#contact" },
-              ].map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="text-white/65 transition-colors hover:text-gold"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-luxury text-gold">
-              Contact
-            </h4>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="flex items-center gap-2.5 text-white/65 transition-colors hover:text-gold"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-gold" />
-                  {COMPANY.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={COMPANY.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-white/65 transition-colors hover:text-gold"
-                >
-                  <Globe className="h-4 w-4 shrink-0 text-gold" />
-                  {COMPANY.website}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5 text-white/65">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span>{COMPANY.address.full}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
-          <p className="text-center text-xs text-white/50 sm:text-left">
-            © {year} {COMPANY.name}. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 text-xs">
-            <a href="#" className="text-white/50 transition-colors hover:text-gold">
-              Privacy Policy
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"
+            >
+              <Mail className="h-3.5 w-3.5 text-gold" />
+              {COMPANY.email}
             </a>
             <a
               href={COMPANY.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-white/50 transition-colors hover:text-gold"
+              className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"
             >
-              <Globe className="h-3.5 w-3.5" />
+              <Globe className="h-3.5 w-3.5 text-gold" />
               {COMPANY.website}
             </a>
           </div>
+
+          {/* Back to Top */}
+          <a
+            href="#top"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-gold/50 hover:text-gold-light"
+          >
+            <ArrowUp className="h-3.5 w-3.5 text-gold" />
+            Top
+          </a>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-white/45 sm:flex-row">
+          <p>© {year} {COMPANY.name}. All rights reserved.</p>
+          <p>Al Wahah, Jubail 35712 • Kingdom of Saudi Arabia</p>
         </div>
       </div>
     </footer>

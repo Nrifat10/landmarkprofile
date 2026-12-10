@@ -19,7 +19,7 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const SITE_URL = "https://profile.landmarkgulf.com";
@@ -27,26 +27,26 @@ const SITE_URL = "https://profile.landmarkgulf.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Landmark Inter Gulf LLC | Construction, Manpower & Industrial Services",
-    template: "%s | Landmark Inter Gulf LLC",
+    default: "Landmark Inter Gulf Co. LLC | Official Company Profile",
+    template: "%s | Landmark Inter Gulf Co. LLC",
   },
   description:
-    "Trusted partner delivering construction, manpower, maintenance, industrial support and project solutions across Saudi Arabia. View our premium company profile.",
+    "Saudi Aramco Registered Vendor (No. 10121905) delivering Manpower Supply, Equipment Rental, Car & Transport, Hospitality, Petrol Station Services & Industrial Trading across Saudi Arabia.",
   keywords: [
-    "Landmark Inter Gulf LLC",
-    "construction company Saudi Arabia",
+    "Landmark Inter Gulf Co. LLC",
+    "Saudi Aramco Registered Vendor 10121905",
     "manpower supply Saudi Arabia",
-    "equipment rental Saudi Arabia",
-    "industrial services KSA",
-    "project management Saudi Arabia",
-    "industrial maintenance",
+    "equipment rental Jubail",
+    "car rental and transport KSA",
+    "hospitality staffing Saudi Arabia",
+    "petrol station manpower KSA",
+    "industrial trading Saudi Arabia",
+    "Jubail manpower company",
     "Vision 2030",
-    "manpower supply Riyadh",
-    "construction Jubail",
   ],
-  authors: [{ name: "Landmark Inter Gulf LLC" }],
-  creator: "Landmark Inter Gulf LLC",
-  publisher: "Landmark Inter Gulf LLC",
+  authors: [{ name: "Landmark Inter Gulf Co. LLC" }],
+  creator: "Landmark Inter Gulf Co. LLC",
+  publisher: "Landmark Inter Gulf Co. LLC",
   alternates: {
     canonical: SITE_URL,
   },
@@ -60,11 +60,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Landmark Inter Gulf LLC | Construction • Industrial Services • Manpower Supply",
+    title: "Landmark Inter Gulf Co. LLC | Saudi Aramco Registered Vendor",
     description:
-      "Trusted partner delivering construction, manpower, maintenance, industrial support and project solutions across Saudi Arabia.",
+      "Building Workforce. Delivering Strength. View the official digital company profile of Landmark Inter Gulf Co. LLC — Jubail, Saudi Arabia.",
     url: SITE_URL,
-    siteName: "Landmark Inter Gulf LLC",
+    siteName: "Landmark Inter Gulf Co. LLC",
     type: "website",
     locale: "en_US",
     images: [
@@ -72,15 +72,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Landmark Inter Gulf LLC — Construction, Industrial Services & Manpower Supply across Saudi Arabia",
+        alt: "Landmark Inter Gulf Co. LLC — Official Company Profile",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Landmark Inter Gulf LLC",
+    title: "Landmark Inter Gulf Co. LLC | Company Profile",
     description:
-      "Construction • Industrial Services • Manpower Supply — delivering excellence across Saudi Arabia.",
+      "Saudi Aramco Registered Vendor (No. 10121905) — Manpower, Equipment Rental, Transport, Hospitality, Petrol Stations & Industrial Trading across KSA.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -97,9 +97,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B2343",
+  themeColor: "#091B34",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -109,12 +110,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased bg-background text-foreground selection:bg-gold/25 selection:text-navy`}
       >
         {children}
         <Toaster />

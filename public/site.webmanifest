@@ -1,7 +1,7 @@
 {
-  "name": "Landmark Inter Gulf LLC",
-  "short_name": "Landmark",
-  "description": "Construction • Industrial Services • Manpower Supply across Saudi Arabia.",
+  "name": "Landmark Inter Gulf Co. LLC",
+  "short_name": "Landmark Gulf",
+  "description": "Official Digital Company Profile — Saudi Aramco Registered Vendor (No. 10121905).",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -14,8 +14,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#0B2343",
-  "background_color": "#ffffff",
+  "theme_color": "#091B34",
+  "background_color": "#FAFAF8",
   "display": "standalone",
   "start_url": "/"
 }

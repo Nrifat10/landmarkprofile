@@ -1,117 +1,168 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { MapPin, Mail, Globe, Clock } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  Globe,
+  MapPin,
+  UserPlus,
+  ExternalLink,
+} from "lucide-react";
 import { COMPANY } from "./data";
-import { SectionHeading, Reveal } from "./motion";
-
-const MAPS_EMBED =
-  "https://www.google.com/maps?q=Al+Safat+Al+Jubail+35514+Saudi+Arabia&z=12&output=embed";
+import { downloadVCard } from "@/lib/vcard";
+import { toast } from "@/hooks/use-toast";
 
 export function Contact() {
+  const handleSaveContact = () => {
+    downloadVCard();
+    toast({
+      title: "Contact card downloaded",
+      description: "Landmark Inter Gulf Co. LLC (.vcf) saved.",
+    });
+  };
+
   return (
     <section
       id="contact"
-      className="bg-soft-gradient relative scroll-mt-24 py-16 sm:py-24"
+      className="scroll-mt-20 border-t border-slate-200/70 bg-[#FAFAF8] py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Get In Touch"
-          title={<>Contact <span className="text-gold-gradient">Us</span></>}
-          description="Have a project in mind? Reach out and our team will respond promptly."
-        />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+              Direct Contact
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-semibold text-navy sm:text-3xl">
+              Let&apos;s Build Success Together
+            </h2>
+          </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Left: contact details */}
-          <Reveal>
-            <div className="flex h-full flex-col gap-4">
-              <ContactRow
-                icon={<MapPin className="h-5 w-5" />}
-                label="Address"
-                value={COMPANY.address.full}
-                href={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.address.full)}`}
-              />
-              <ContactRow
-                icon={<Mail className="h-5 w-5" />}
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={COMPANY.telephoneHref}
+              className="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-navy-700"
+            >
+              <Phone className="h-3.5 w-3.5 text-gold" />
+              Call Office
+            </a>
+            <button
+              type="button"
+              onClick={handleSaveContact}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-navy transition-colors hover:border-gold cursor-pointer"
+            >
+              <UserPlus className="h-3.5 w-3.5 text-gold" />
+              Save Business Card
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Contact Details Grid */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
+            <ContactItem
+              icon={<Phone className="h-4 w-4" />}
+              label="Office Telephone"
+              value={COMPANY.telephone}
+              href={COMPANY.telephoneHref}
+            />
+            <ContactItem
+              icon={<Globe className="h-4 w-4" />}
+              label="Website"
+              value={COMPANY.website}
+              href={COMPANY.websiteUrl}
+              external
+            />
+            <div className="sm:col-span-2">
+              <ContactItem
+                icon={<Mail className="h-4 w-4" />}
                 label="Email"
                 value={COMPANY.email}
                 href={`mailto:${COMPANY.email}`}
               />
-              <ContactRow
-                icon={<Globe className="h-5 w-5" />}
-                label="Website"
-                value={COMPANY.website}
-                href={COMPANY.websiteUrl}
-              />
-              <ContactRow
-                icon={<Clock className="h-5 w-5" />}
-                label="Working Hours"
-                value="Sat – Thu • 8:00 AM – 6:00 PM"
-              />
             </div>
-          </Reveal>
+            <div className="sm:col-span-2">
+              <a
+                href={COMPANY.address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 transition-colors hover:border-gold/60 sm:p-5"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-gold">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-gold">
+                      Head Office — Jubail, KSA
+                    </p>
+                    <ExternalLink className="h-3.5 w-3.5 text-slate-400 transition-colors group-hover:text-navy" />
+                  </div>
+                  <p className="mt-1 text-sm font-medium leading-relaxed text-navy">
+                    {COMPANY.address.line1}, {COMPANY.address.line2},{" "}
+                    {COMPANY.address.city}
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
 
-          {/* Right: map */}
-          <Reveal delay={0.1}>
-            <div className="relative h-full min-h-[420px] overflow-hidden rounded-2xl border border-gold/25 shadow-premium">
-              <div className="absolute left-4 top-4 z-10 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 shadow-premium backdrop-blur">
-                <MapPin className="h-4 w-4 text-gold" />
-                <span className="text-xs font-semibold text-navy">
-                  {COMPANY.address.line1}
-                </span>
-              </div>
-              <iframe
-                title="Landmark Inter Gulf LLC location map"
-                src={MAPS_EMBED}
-                className="h-full min-h-[420px] w-full border-0 grayscale-[0.2]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
-          </Reveal>
+          {/* Clean Location Map */}
+          <div className="relative h-[250px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card sm:h-full sm:min-h-[290px] lg:col-span-5">
+            <a
+              href={COMPANY.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-navy shadow-sm backdrop-blur-sm transition-colors hover:border-gold"
+            >
+              Open Maps
+              <ExternalLink className="h-3 w-3 text-gold" />
+            </a>
+            <iframe
+              title="Landmark Inter Gulf Co. LLC Head Office — Al Wahah, Jubail"
+              src={COMPANY.address.mapsEmbed}
+              className="h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function ContactRow({
+function ContactItem({
   icon,
   label,
   value,
   href,
+  external,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
-  href?: string;
+  href: string;
+  external?: boolean;
 }) {
-  const content = (
-    <motion.div
-      whileHover={{ y: -2 }}
-      className="group flex items-center gap-4 rounded-2xl border border-navy/10 bg-white p-5 shadow-premium transition-colors hover:border-gold/40"
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className="group flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 transition-colors hover:border-gold/60"
     >
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gradient-to-br from-navy to-navy-700 text-gold transition-transform duration-300 group-hover:scale-105">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-gold transition-colors group-hover:bg-navy-700">
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wide-sm text-gold">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
           {label}
         </p>
-        <p className="mt-0.5 truncate text-sm font-medium text-navy sm:text-base">
+        <p className="mt-0.5 break-all text-sm font-semibold text-navy sm:truncate">
           {value}
         </p>
       </div>
-    </motion.div>
+    </a>
   );
-
-  if (href) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className="block">
-        {content}
-      </a>
-    );
-  }
-  return content;
 }

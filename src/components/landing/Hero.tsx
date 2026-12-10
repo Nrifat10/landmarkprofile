@@ -1,215 +1,191 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
-  FileText,
+  BookOpen,
   Download,
-  Globe,
-  ChevronDown,
+  Phone,
+  Mail,
+  UserPlus,
+  Share2,
   ShieldCheck,
   MapPin,
-  Award,
-  TrendingUp,
+  Globe,
 } from "lucide-react";
-import { Logo } from "./Logo";
-import { COMPANY } from "./data";
+import { COMPANY, KEY_METRICS } from "./data";
+import { downloadVCard } from "@/lib/vcard";
+import { toast } from "@/hooks/use-toast";
 
 export function Hero() {
+  const handleSaveContact = () => {
+    downloadVCard();
+    toast({
+      title: "Contact card downloaded",
+      description: "Landmark Inter Gulf Co. LLC (.vcf) is ready to save to your contacts.",
+    });
+  };
+
+  const handleShare = async () => {
+    const shareUrl = typeof window !== "undefined" ? window.location.origin : `https://${COMPANY.domain}`;
+    const shareData = {
+      title: `${COMPANY.name} — Company Profile`,
+      text: `${COMPANY.name} (Saudi Aramco Registered Vendor No. ${COMPANY.aramcoVendorNo}) — Official Digital Company Profile`,
+      url: shareUrl,
+    };
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+      await navigator.clipboard.writeText(shareUrl);
+      toast({
+        title: "Profile link copied",
+        description: "Ready to paste and share.",
+      });
+    } catch {
+      // User dismissed native share dialog
+    }
+  };
+
   return (
     <section
       id="top"
-      className="bg-navy-gradient navy-texture relative isolate overflow-hidden"
+      className="bg-navy-surface relative isolate overflow-hidden pt-20 pb-10 text-white sm:pt-24 sm:pb-14"
     >
-      {/* Decorative gold orbs */}
-      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-[#1c3f6b]/40 blur-3xl" />
-      {/* Subtle radial spotlight from top */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(200,155,60,0.08),transparent)]" />
+      {/* Subtle gold hairline at bottom */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
 
-      {/* Top + bottom gold accent lines */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          {/* Left: Identity & Positioning */}
+          <div className="max-w-2xl">
+            {/* Saudi Aramco Vendor Credential Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1.5 text-[10px] font-medium tracking-wide text-gold-light sm:px-3.5 sm:text-[11px]">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-gold" />
+              <span className="font-semibold uppercase tracking-wider text-white whitespace-nowrap">
+                Saudi Aramco Vendor
+                <span className="hidden sm:inline"> • Registered</span>
+              </span>
+              <span className="h-3 w-px bg-gold/35" />
+              <span className="font-mono font-semibold text-gold-light whitespace-nowrap">
+                NO. {COMPANY.aramcoVendorNo}
+              </span>
+            </div>
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center px-4 pb-20 pt-32 text-center sm:px-6 lg:px-8">
-        {/* Vision 2030 badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/5 px-4 py-1.5 backdrop-blur-sm"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
-          </span>
-          <span className="text-[0.7rem] font-semibold uppercase tracking-luxury text-gold">
-            Proudly Contributing to Vision 2030
-          </span>
-        </motion.div>
+            {/* Company Name + Arabic Legal Name */}
+            <div className="mt-4 sm:mt-5">
+              <h1 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]">
+                {COMPANY.name}
+              </h1>
+              <p
+                dir="rtl"
+                className="mt-1.5 w-fit text-left text-base font-medium text-gold-light/90 sm:text-lg"
+              >
+                {COMPANY.arabicName}
+              </p>
+            </div>
 
-        {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8"
-        >
-          <div className="relative flex items-center justify-center">
-            <div className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gold/15 blur-3xl" />
-            <Logo className="h-12 sm:h-16" />
+            {/* Concise Value Statement */}
+            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-white/70 sm:text-[15px]">
+              <span className="font-medium text-white">{COMPANY.headline}</span>{" "}
+              Integrated Manpower Supply, Equipment Rental, Transport, Hospitality,
+              Petrol Station Services &amp; Industrial Trading across Saudi Arabia.
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="mt-6 flex items-center gap-2.5">
+              <a
+                href="#profile"
+                className="inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-4 text-sm font-semibold text-navy transition-colors hover:bg-gold-light sm:flex-none sm:px-6"
+              >
+                <BookOpen className="h-4 w-4 shrink-0" />
+                View Profile
+              </a>
+              <a
+                href={COMPANY.pdfPath}
+                download={COMPANY.pdfDownloadName}
+                className="inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-white/5 px-4 text-sm font-medium text-white transition-colors hover:border-gold/50 hover:bg-white/10 sm:flex-none sm:px-6"
+              >
+                <Download className="h-4 w-4 shrink-0 text-gold" />
+                Download PDF
+              </a>
+            </div>
+
+            {/* Digital Business Card One-Tap Quick Actions */}
+            <div className="mt-3.5 grid grid-cols-4 gap-2 sm:inline-flex sm:flex-wrap sm:gap-2">
+              <a
+                href={COMPANY.telephoneHref}
+                className="inline-flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2.5 text-[11px] font-medium text-white/85 transition-colors hover:border-gold/40 hover:bg-white/[0.08] sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs"
+              >
+                <Phone className="h-3.5 w-3.5 text-gold" />
+                <span>Call</span>
+              </a>
+              <a
+                href={`mailto:${COMPANY.email}`}
+                className="inline-flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2.5 text-[11px] font-medium text-white/85 transition-colors hover:border-gold/40 hover:bg-white/[0.08] sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs"
+              >
+                <Mail className="h-3.5 w-3.5 text-gold" />
+                <span>Email</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleSaveContact}
+                className="inline-flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2.5 text-[11px] font-medium text-white/85 transition-colors hover:border-gold/40 hover:bg-white/[0.08] sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs cursor-pointer"
+              >
+                <UserPlus className="h-3.5 w-3.5 text-gold" />
+                <span>Save</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex flex-col items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2.5 text-[11px] font-medium text-white/85 transition-colors hover:border-gold/40 hover:bg-white/[0.08] sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs cursor-pointer"
+              >
+                <Share2 className="h-3.5 w-3.5 text-gold" />
+                <span>Share</span>
+              </button>
+            </div>
           </div>
-        </motion.div>
 
-        {/* Company name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.22 }}
-          className="font-display text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-6xl"
-        >
-          Landmark Inter Gulf <span className="text-gold-gradient">LLC</span>
-        </motion.h1>
+          {/* Right: Minimal Company Snapshot Metrics */}
+          <div className="w-full lg:w-[340px] lg:shrink-0">
+            <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-sm sm:grid-cols-4 lg:grid-cols-2">
+              {KEY_METRICS.map((metric, idx) => (
+                <div
+                  key={metric.label}
+                  className={`flex flex-col justify-center px-3.5 py-3 text-left sm:px-4 sm:py-3.5 ${
+                    idx % 2 === 1 ? "border-l border-white/10" : ""
+                  } ${idx >= 2 ? "border-t border-white/10 sm:border-t-0 sm:border-l lg:border-t" : ""} ${
+                    idx === 2 ? "lg:border-l-0" : ""
+                  }`}
+                >
+                  <span className="font-display text-xl font-semibold text-white sm:text-2xl">
+                    {metric.value}
+                  </span>
+                  <span className="mt-0.5 text-[11px] font-medium text-white/65 sm:text-xs">
+                    {metric.label}
+                  </span>
+                </div>
+              ))}
+            </div>
 
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.32 }}
-          className="mt-5 text-sm font-semibold uppercase tracking-luxury text-gold sm:text-base"
-        >
-          Construction &nbsp;•&nbsp; Industrial Services &nbsp;•&nbsp; Manpower Supply
-        </motion.p>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
-        >
-          {COMPANY.description}
-        </motion.p>
-
-        {/* Primary buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
-        >
-          <a
-            href="#profile"
-            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gold px-7 py-4 text-sm font-bold text-navy shadow-gold transition-all hover:bg-gold-light hover:shadow-[0_12px_40px_-8px_rgba(200,155,60,0.6)] sm:w-auto"
-          >
-            <FileText className="h-[18px] w-[18px] transition-transform group-hover:scale-110" />
-            View Company Profile
-          </a>
-          <a
-            href={COMPANY.pdfPath}
-            download
-            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-white/25 bg-white/5 px-7 py-4 text-sm font-bold text-white backdrop-blur-sm transition-all hover:border-gold/60 hover:bg-white/10 sm:w-auto"
-          >
-            <Download className="h-[18px] w-[18px] text-gold transition-transform group-hover:scale-110" />
-            Download PDF
-          </a>
-          <a
-            href={COMPANY.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-gold/40 px-7 py-4 text-sm font-bold text-gold transition-all hover:bg-gold/10 sm:w-auto"
-          >
-            <Globe className="h-[18px] w-[18px] transition-transform group-hover:scale-110" />
-            Visit Website
-          </a>
-        </motion.div>
-
-        {/* Quick stats — glass strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.62 }}
-          className="mt-12 grid w-full max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md"
-        >
-          <QuickStat icon={<Award className="h-4 w-4" />} value="8+" label="Years" />
-          <QuickStat
-            icon={<TrendingUp className="h-4 w-4" />}
-            value="16+"
-            label="Projects"
-            divider
-          />
-          <QuickStat
-            icon={<ShieldCheck className="h-4 w-4" />}
-            value="5000+"
-            label="Workforce"
-          />
-        </motion.div>
-
-        {/* Trust line */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.72 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/50"
-        >
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 text-gold" />
-            {COMPANY.address.line1}
-          </span>
-          <span className="hidden h-3 w-px bg-white/15 sm:block" />
-          <span className="inline-flex items-center gap-2">
-            <ShieldCheck className="h-3.5 w-3.5 text-gold" />
-            Safety First • Quality Assured
-          </span>
-        </motion.div>
-
-        {/* Scroll cue */}
-        <motion.a
-          href="#profile"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/40 transition-colors hover:text-gold sm:flex"
-          aria-label="Scroll to company profile"
-        >
-          <span className="text-[0.65rem] uppercase tracking-luxury">Scroll</span>
-          <motion.span
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-          >
-            <ChevronDown className="h-5 w-5" />
-          </motion.span>
-        </motion.a>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-white/55">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3 w-3 text-gold" />
+                Al Wahah, Jubail, KSA
+              </span>
+              <a
+                href={COMPANY.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 transition-colors hover:text-gold-light"
+              >
+                <Globe className="h-3 w-3 text-gold" />
+                {COMPANY.website}
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-
-      {/* Bottom fade into white */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
     </section>
-  );
-}
-
-function QuickStat({
-  icon,
-  value,
-  label,
-  divider,
-}: {
-  icon: React.ReactNode;
-  value: string;
-  label: string;
-  divider?: boolean;
-}) {
-  return (
-    <div
-      className={`flex flex-col items-center justify-center px-3 py-4 ${
-        divider ? "border-x border-white/10" : ""
-      }`}
-    >
-      <span className="mb-1 text-gold">{icon}</span>
-      <span className="font-display text-xl font-bold text-white sm:text-2xl">
-        {value}
-      </span>
-      <span className="text-[0.65rem] uppercase tracking-wide-sm text-white/55">
-        {label}
-      </span>
-    </div>
   );
 }

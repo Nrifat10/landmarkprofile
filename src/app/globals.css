@@ -9,19 +9,6 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-playfair);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -38,13 +25,15 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* Brand colors — registered as theme colors so ALL Tailwind color
-     utilities work natively (bg-, text-, border-, from-, to-, via-) */
-  --color-navy: #0B2343;
-  --color-navy-700: #13315C;
-  --color-navy-600: #1c3f6b;
+
+  /* Brand palette calibrated directly to the official Landmark PDF */
+  --color-navy: #091B34;
+  --color-navy-700: #112A4D;
+  --color-navy-600: #1A3A66;
   --color-gold: #C89B3C;
-  --color-gold-light: #E0B85A;
+  --color-gold-light: #DFB75B;
+  --color-stone-warm: #F6F4EF;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -53,79 +42,29 @@
 
 :root {
   --radius: 0.75rem;
-  /* Brand palette */
-  --navy: #0B2343;
-  --navy-700: #13315C;
-  --navy-600: #1c3f6b;
+  --navy: #091B34;
+  --navy-700: #112A4D;
   --gold: #C89B3C;
-  --gold-light: #E0B85A;
-  --gold-soft: #f0d99a;
+  --gold-light: #DFB75B;
 
-  --background: oklch(0.99 0.004 95);
-  --foreground: oklch(0.21 0.02 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.02 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.02 250);
-  --primary: #0B2343;
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0.005 95);
-  --secondary-foreground: #0B2343;
-  --muted: oklch(0.97 0.004 95);
-  --muted-foreground: oklch(0.48 0.015 250);
+  --background: #FAFAF8;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #091B34;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4F2EC;
+  --secondary-foreground: #091B34;
+  --muted: #F3F2EE;
+  --muted-foreground: #5B6678;
   --accent: #C89B3C;
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 250);
-  --input: oklch(0.92 0.004 250);
+  --accent-foreground: #091B34;
+  --destructive: #DC2626;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
   --ring: #C89B3C;
-  --chart-1: #0B2343;
-  --chart-2: #C89B3C;
-  --chart-3: #1c3f6b;
-  --chart-4: #E0B85A;
-  --chart-5: #13315C;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.21 0.02 250);
-  --sidebar-primary: #0B2343;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0.004 95);
-  --sidebar-accent-foreground: #0B2343;
-  --sidebar-border: oklch(0.92 0.004 250);
-  --sidebar-ring: #C89B3C;
-}
-
-.dark {
-  --background: oklch(0.16 0.02 250);
-  --foreground: oklch(0.96 0.005 95);
-  --card: oklch(0.21 0.02 250);
-  --card-foreground: oklch(0.96 0.005 95);
-  --popover: oklch(0.21 0.02 250);
-  --popover-foreground: oklch(0.96 0.005 95);
-  --primary: oklch(0.9 0 0);
-  --primary-foreground: oklch(0.21 0.02 250);
-  --secondary: oklch(0.28 0.02 250);
-  --secondary-foreground: oklch(0.96 0.005 95);
-  --muted: oklch(0.28 0.02 250);
-  --muted-foreground: oklch(0.7 0.01 250);
-  --accent: oklch(0.28 0.02 250);
-  --accent-foreground: oklch(0.96 0.005 95);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.02 250);
-  --sidebar-foreground: oklch(0.96 0.005 95);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.96 0.005 95);
-  --sidebar-accent: oklch(0.28 0.02 250);
-  --sidebar-accent-foreground: oklch(0.96 0.005 95);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
@@ -134,117 +73,54 @@
   }
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "ss01", "cv01";
+    overflow-x: hidden;
   }
 }
 
-/* ===== Brand utilities ===== */
 @layer utilities {
   .font-display {
     font-family: var(--font-playfair), Georgia, serif;
   }
 
-  .text-navy {
-    color: #0B2343;
-  }
-  .bg-navy {
-    background-color: #0B2343;
-  }
-  .text-gold {
-    color: #C89B3C;
-  }
-  .bg-gold {
-    background-color: #C89B3C;
-  }
-
-  /* Gradient text for gold accents */
-  .text-gold-gradient {
-    background: linear-gradient(135deg, #E0B85A 0%, #C89B3C 50%, #a87f2e 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-
-  /* Navy gradient backgrounds (color + image separated so other utilities can layer) */
-  .bg-navy-gradient {
-    background-color: #0B2343;
+  .bg-navy-surface {
+    background-color: #091B34;
     background-image:
-      radial-gradient(1200px 600px at 10% -10%, rgba(28, 63, 107, 0.55) 0%, transparent 55%),
-      radial-gradient(900px 500px at 100% 0%, rgba(200, 155, 60, 0.10) 0%, transparent 50%),
-      linear-gradient(160deg, #0B2343 0%, #0d2a52 50%, #081b35 100%);
+      radial-gradient(900px 420px at 85% -15%, rgba(200, 155, 60, 0.14) 0%, transparent 55%),
+      radial-gradient(800px 420px at 10% 100%, rgba(26, 58, 102, 0.45) 0%, transparent 60%),
+      linear-gradient(165deg, #091B34 0%, #0D2342 55%, #071529 100%);
   }
 
-  .bg-soft-gradient {
-    background-color: #ffffff;
-    background-image:
-      radial-gradient(900px 500px at 90% 0%, rgba(200, 155, 60, 0.06) 0%, transparent 55%),
-      radial-gradient(700px 400px at 0% 100%, rgba(11, 35, 67, 0.05) 0%, transparent 55%),
-      linear-gradient(180deg, #ffffff 0%, #fbf9f4 100%);
-  }
-
-  /* Glassmorphism cards */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+  .shadow-card {
     box-shadow:
-      0 1px 2px rgba(11, 35, 67, 0.04),
-      0 12px 32px -12px rgba(11, 35, 67, 0.18);
+      0 1px 2px rgba(9, 27, 52, 0.04),
+      0 8px 24px -12px rgba(9, 27, 52, 0.10);
   }
 
-  .glass-navy {
-    background: rgba(11, 35, 67, 0.55);
-    backdrop-filter: blur(16px) saturate(150%);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    border: 1px solid rgba(200, 155, 60, 0.18);
-  }
-
-  /* Gold hairline */
-  .gold-hairline {
-    background: linear-gradient(90deg, transparent, #C89B3C, transparent);
-  }
-
-  /* Premium soft shadow */
-  .shadow-premium {
+  .shadow-viewer {
     box-shadow:
-      0 1px 2px rgba(11, 35, 67, 0.05),
-      0 8px 24px -8px rgba(11, 35, 67, 0.16),
-      0 24px 56px -24px rgba(11, 35, 67, 0.22);
-  }
-  .shadow-gold {
-    box-shadow:
-      0 8px 24px -8px rgba(200, 155, 60, 0.45),
-      0 2px 6px rgba(200, 155, 60, 0.2);
+      0 1px 3px rgba(9, 27, 52, 0.06),
+      0 20px 50px -20px rgba(9, 27, 52, 0.22);
   }
 
-  /* Subtle dotted texture overlay (pseudo-element so it layers on top of gradients) */
-  .navy-texture {
-    position: relative;
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-  .navy-texture::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(200, 155, 60, 0.07) 1px, transparent 1px);
-    background-size: 22px 22px;
-    pointer-events: none;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
-  /* Tracking helpers */
-  .tracking-luxury {
-    letter-spacing: 0.22em;
-  }
-  .tracking-wide-sm {
-    letter-spacing: 0.12em;
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 }
 
-/* ===== Marquee animation ===== */
+/* Marquee animation for compact client trust bar */
 @keyframes marquee-x {
   0% {
     transform: translateX(0);
@@ -254,67 +130,34 @@
   }
 }
 .animate-marquee {
-  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
+  animation: marquee-x var(--marquee-duration, 48s) linear infinite;
 }
 .marquee-pause:hover .animate-marquee {
   animation-play-state: paused;
 }
 
-/* ===== Shimmer for loading ===== */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(11, 35, 67, 0.04) 25%,
-    rgba(11, 35, 67, 0.09) 37%,
-    rgba(11, 35, 67, 0.04) 63%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.6s ease-in-out infinite;
-}
-
-/* ===== Custom scrollbar ===== */
-.scroll-elegant {
+/* Subtle custom scrollbars for PDF reader canvas */
+.scroll-reader {
   scrollbar-width: thin;
-  scrollbar-color: #C89B3C transparent;
+  scrollbar-color: rgba(200, 155, 60, 0.45) transparent;
 }
-.scroll-elegant::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.scroll-reader::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
 }
-.scroll-elegant::-webkit-scrollbar-track {
+.scroll-reader::-webkit-scrollbar-track {
   background: transparent;
 }
-.scroll-elegant::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #C89B3C, #a87f2e);
+.scroll-reader::-webkit-scrollbar-thumb {
+  background: rgba(200, 155, 60, 0.45);
   border-radius: 999px;
 }
-.scroll-elegant::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #E0B85A, #C89B3C);
+.scroll-reader::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 155, 60, 0.75);
 }
 
-/* Body scrollbar */
-body::-webkit-scrollbar {
-  width: 10px;
-}
-body::-webkit-scrollbar-track {
-  background: #f5f3ee;
-}
-body::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0B2343, #13315C);
-  border-radius: 999px;
-  border: 2px solid #f5f3ee;
-}
-
-/* Selection */
-::selection {
-  background: rgba(200, 155, 60, 0.28);
-  color: #0B2343;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
